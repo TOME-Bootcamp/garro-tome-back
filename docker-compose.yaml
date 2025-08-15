@@ -1,0 +1,32 @@
+services:
+  TOME-DB:
+    container_name: TOME-DB
+    image: postgres:alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: santiago
+      POSTGRES_PASSWORD: garrote
+      POSTGRES_DB: tome
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U santiago -d tome"]
+      interval: 5s
+      retries: 5
+  app:
+    build: ./
+    container_name: SpringbootApp
+    env_file:
+      - .env.container
+    ports:
+      - "8080:8080"
+    volumes:
+      - gradle-cache:/app/.gradle
+    depends_on:
+      TOME-DB:
+        condition: service_healthy
+
+volumes:
+  gradle-cache:
+  db:
