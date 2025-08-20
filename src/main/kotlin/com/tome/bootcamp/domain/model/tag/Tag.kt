@@ -1,4 +1,4 @@
-package com.tome.bootcamp.domain.model
+package com.tome.bootcamp.domain.model.tag
 
 import com.tome.bootcamp.domain.model.results.CorrectResult
 import com.tome.bootcamp.domain.model.results.IncorrectResult
@@ -9,7 +9,7 @@ data class Tag(
     val name: String,
     val bookIds: Set<Long> = emptySet(),
 ) {
-    fun addBook(bookId: Long): com.tome.bootcamp.domain.model.results.Result {
+    fun addBook(bookId: Long): Result {
         if (bookIds.contains(bookId)) {
             return IncorrectResult("Book $bookId is already related to this tag.")
         }

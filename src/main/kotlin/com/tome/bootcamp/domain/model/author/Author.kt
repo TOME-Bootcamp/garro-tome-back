@@ -1,4 +1,4 @@
-package com.tome.bootcamp.domain.model
+package com.tome.bootcamp.domain.model.author
 
 import com.tome.bootcamp.domain.model.results.CorrectResult
 import com.tome.bootcamp.domain.model.results.IncorrectResult
