@@ -1,0 +1,36 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+Entity Author{
+    - String name
+    - String surname
+}
+Entity Publisher{
+    - String name
+}
+Entity Tag{
+    - String name
+}
+Enum Language{
+    - ENGLISH
+    - SPANISH
+    - FRENCH
+}
+Entity Book{
+    - String title
+    - String ISBN
+    - Date releaseDate
+    - Inter pages
+    - String coverUrl
+    - String synopsis
+    - Language language
+    - Author author
+    - Publisher publisher
+    - List<Tag> tags
+}
+
+Book *.. Author
+Book *.. Publisher
+Book *.. Tag
+Book *.. Language
+@enduml
