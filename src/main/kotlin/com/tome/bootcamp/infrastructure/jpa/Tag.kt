@@ -1,18 +1,17 @@
-package com.tome.bootcamp.domain
+package com.tome.bootcamp.infrastructure.jpa
 
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
-import jakarta.persistence.OneToMany
+import jakarta.persistence.ManyToMany
 
 @Entity
-data class Author(
+data class Tag(
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     val id: Long? = null,
     val name: String,
-    val surname: String,
 ) {
-    @OneToMany(mappedBy = "author")
+    @ManyToMany(mappedBy = "tags")
     val books: Set<Book> = emptySet()
 }
