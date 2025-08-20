@@ -1,9 +1,9 @@
 package com.tome.bootcamp.domain.model
 
-import com.tome.bootcamp.infrastructure.jpa.Author
+import com.tome.bootcamp.domain.model.results.CorrectResult
+import com.tome.bootcamp.domain.model.results.IncorrectResult
+import com.tome.bootcamp.domain.model.results.Result
 import com.tome.bootcamp.infrastructure.jpa.Language
-import com.tome.bootcamp.infrastructure.jpa.Publisher
-import com.tome.bootcamp.infrastructure.jpa.Tag
 import java.time.LocalDate
 
 data class Book(
@@ -15,7 +15,23 @@ data class Book(
     val coverUrl: String,
     val synopsis: String,
     val language: Language,
-    val author: Author,
-    val publisher: Publisher,
-    var tags: Set<Tag> = emptySet(),
-)
+    val authorId: Long,
+    val publisherId: Long,
+    val tagIds: Set<Long> = emptySet(),
+) {
+    fun addTag(tagId: Long): Result {
+        if (tagIds.contains(tagId)) {
+            return IncorrectResult("Tag $tagId is already related to this book.")
+        }
+        return CorrectResult<Book>(copy(tagIds = tagIds + tagId))
+    }
+
+    fun removeTag(tagId: Long): Result {
+        if (!tagIds.contains(tagId)) {
+            return IncorrectResult("Tag $tagId is not already related to this book.")
+        }
+        return CorrectResult<Book>(copy(tagIds = tagIds - tagId))
+    }
+
+    fun getTagIds(): Set<Long> = tagIds
+}
