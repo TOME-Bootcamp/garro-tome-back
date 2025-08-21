@@ -1,9 +1,9 @@
 package com.tome.bootcamp.application.services.delete
 
-import com.tome.bootcamp.domain.model.repositories.Repository
-import com.tome.bootcamp.domain.model.results.CorrectResult
-import com.tome.bootcamp.domain.model.results.IncorrectResult
-import com.tome.bootcamp.domain.model.results.Result
+import com.tome.bootcamp.domain.models.repositories.Repository
+import com.tome.bootcamp.domain.models.results.CorrectResult
+import com.tome.bootcamp.domain.models.results.IncorrectResult
+import com.tome.bootcamp.domain.models.results.Result
 
 data class DefaultDeleteService<M>(
     val repository: Repository<M>,

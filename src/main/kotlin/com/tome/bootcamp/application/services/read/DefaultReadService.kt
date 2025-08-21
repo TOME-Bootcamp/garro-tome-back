@@ -1,15 +1,15 @@
 package com.tome.bootcamp.application.services.read
 
-import com.tome.bootcamp.application.services.converter.model.ModelConverter
-import com.tome.bootcamp.application.services.converter.model.MultipleModelConverter
-import com.tome.bootcamp.domain.model.repositories.Repository
-import com.tome.bootcamp.domain.model.results.CorrectResult
-import com.tome.bootcamp.domain.model.results.IncorrectResult
-import com.tome.bootcamp.domain.model.results.Result
+import com.tome.bootcamp.application.services.converter.toModel.MultipleModelConverter
+import com.tome.bootcamp.domain.models.repositories.Repository
+import com.tome.bootcamp.domain.models.results.CorrectResult
+import com.tome.bootcamp.domain.models.results.IncorrectResult
+import com.tome.bootcamp.domain.models.results.Result
+import com.tome.bootcamp.domain.services.BaseConverter
 
 data class DefaultReadService<OutputDTO, Model>(
     val repository: Repository<Model>,
-    val modelConverter: ModelConverter<Model, OutputDTO>,
+    val modelConverter: BaseConverter<Model, OutputDTO>,
     val multipleModelConverter: MultipleModelConverter<Model, OutputDTO> = MultipleModelConverter(modelConverter),
 ) : ReadService<OutputDTO> {
     override fun readById(id: Long): Result<OutputDTO> =

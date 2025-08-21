@@ -1,6 +1,6 @@
 package com.tome.bootcamp.application.services.update
 
-import com.tome.bootcamp.domain.model.results.Result
+import com.tome.bootcamp.domain.models.results.Result
 
 interface UpdateService<InputDTO, OutputDTO> {
     fun update(
