@@ -2,6 +2,6 @@ package com.tome.bootcamp.application.services.create
 
 import com.tome.bootcamp.domain.model.results.Result
 
-interface CreateService<DTO> {
-    fun create(dtoEntity: DTO): Result
+interface CreateService<InputDTO, OutputDTO> {
+    fun create(dtoEntity: InputDTO): Result<OutputDTO>
 }

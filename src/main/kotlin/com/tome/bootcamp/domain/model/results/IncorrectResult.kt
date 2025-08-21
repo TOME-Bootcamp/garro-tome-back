@@ -1,7 +1,7 @@
 package com.tome.bootcamp.domain.model.results
 
-data class IncorrectResult(
+data class IncorrectResult<T>(
     val errorMessage: String,
-) : Result {
+) : Result<T> {
     override fun isSuccess(): Boolean = false
 }
