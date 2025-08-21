@@ -1,6 +1,6 @@
 package com.tome.bootcamp.application.services.read
 
-import com.tome.bootcamp.application.services.converter.fromModel.MultipleModelConverter
+import com.tome.bootcamp.application.services.converter.MultipleConverter
 import com.tome.bootcamp.domain.models.repositories.Repository
 import com.tome.bootcamp.domain.models.results.CorrectResult
 import com.tome.bootcamp.domain.models.results.IncorrectResult
@@ -10,7 +10,7 @@ import com.tome.bootcamp.domain.services.BaseConverter
 class DefaultReadService<OutputDTO, Model>(
     private val repository: Repository<Model>,
     private val modelConverter: BaseConverter<Model, OutputDTO>,
-    private val multipleModelConverter: MultipleModelConverter<Model, OutputDTO> = MultipleModelConverter(modelConverter),
+    private val multipleModelConverter: MultipleConverter<Model, OutputDTO> = MultipleConverter(modelConverter),
 ) : ReadService<OutputDTO> {
     override fun readById(id: Long): Result<OutputDTO> =
         try {

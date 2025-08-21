@@ -10,14 +10,14 @@ data class Author(
     val surname: String,
     private val bookIds: Set<Long> = emptySet(),
 ) {
-    fun addBook(bookId: Long): Result {
+    fun addBook(bookId: Long): Result<Author> {
         if (bookIds.contains(bookId)) {
             return IncorrectResult("Book $bookId is already related to this author.")
         }
         return CorrectResult<Author>(copy(bookIds = bookIds + bookId))
     }
 
-    fun removeBook(bookId: Long): Result {
+    fun removeBook(bookId: Long): Result<Author> {
         if (!bookIds.contains(bookId)) {
             return IncorrectResult("Book $bookId is not related to this author.")
         }

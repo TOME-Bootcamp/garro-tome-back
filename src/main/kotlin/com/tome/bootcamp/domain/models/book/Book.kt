@@ -19,14 +19,14 @@ data class Book(
     val publisherId: Long,
     val tagIds: Set<Long> = emptySet(),
 ) {
-    fun addTag(tagId: Long): Result {
+    fun addTag(tagId: Long): Result<Book> {
         if (tagIds.contains(tagId)) {
             return IncorrectResult("Tag $tagId is already related to this book.")
         }
         return CorrectResult<Book>(copy(tagIds = tagIds + tagId))
     }
 
-    fun removeTag(tagId: Long): Result {
+    fun removeTag(tagId: Long): Result<Book> {
         if (!tagIds.contains(tagId)) {
             return IncorrectResult("Tag $tagId is not already related to this book.")
         }

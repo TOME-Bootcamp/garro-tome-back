@@ -7,12 +7,11 @@ import jakarta.persistence.Id
 import jakarta.persistence.OneToMany
 
 @Entity
-data class Author(
+data class PublisherEntity(
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     val id: Long? = null,
     val name: String,
-    val surname: String,
 ) {
-    @OneToMany(mappedBy = "author")
-    val books: Set<Book> = emptySet()
+    @OneToMany(mappedBy = "publisher")
+    val books: Set<BookEntity> = emptySet()
 }

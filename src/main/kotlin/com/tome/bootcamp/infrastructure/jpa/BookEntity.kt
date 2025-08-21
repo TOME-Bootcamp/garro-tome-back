@@ -13,7 +13,7 @@ import jakarta.persistence.ManyToOne
 import java.time.LocalDate
 
 @Entity
-data class Book(
+data class BookEntity(
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     val id: Long? = null,
     val title: String,
@@ -26,15 +26,15 @@ data class Book(
     val language: Language,
     @ManyToOne
     @JoinColumn(name = "author_id")
-    val author: Author,
+    val author: AuthorEntity,
     @ManyToOne
     @JoinColumn(name = "publisher_id")
-    val publisher: Publisher,
+    val publisher: PublisherEntity,
     @ManyToMany
     @JoinTable(
         name = "book_tags",
         joinColumns = [JoinColumn(name = "book_id")],
         inverseJoinColumns = [JoinColumn(name = "tag_id")],
     )
-    val tags: Set<Tag> = emptySet(),
+    val tags: Collection<TagEntity> = emptySet(),
 )

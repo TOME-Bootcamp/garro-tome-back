@@ -4,14 +4,14 @@ import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
-import jakarta.persistence.OneToMany
+import jakarta.persistence.ManyToMany
 
 @Entity
-data class Publisher(
+data class TagEntity(
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     val id: Long? = null,
     val name: String,
 ) {
-    @OneToMany(mappedBy = "publisher")
-    val books: Set<Book> = emptySet()
+    @ManyToMany(mappedBy = "tags")
+    val books: Set<BookEntity> = emptySet()
 }
