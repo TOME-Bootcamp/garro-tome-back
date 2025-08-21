@@ -1,4 +1,4 @@
-package com.tome.bootcamp.application.services.converter.toDto
+package com.tome.bootcamp.application.services.converter.fromDto
 
 import com.tome.bootcamp.application.services.dtos.UpdateBookDto
 import com.tome.bootcamp.domain.models.book.Book

@@ -4,7 +4,7 @@ import com.tome.bootcamp.infrastructure.jpa.Language
 import java.time.LocalDate
 
 // Output DTOs
-data class BookDto(
+data class ReadBookDto(
     val id: Long,
     val title: String,
     val isbn: String,

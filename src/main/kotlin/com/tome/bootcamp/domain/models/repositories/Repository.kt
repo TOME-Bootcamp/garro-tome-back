@@ -5,7 +5,7 @@ interface Repository<T> {
 
     fun findById(id: Long): T?
 
-    fun findAll(): Set<T>
+    fun findAll(): Collection<T>
 
     fun deleteById(id: Long)
 }

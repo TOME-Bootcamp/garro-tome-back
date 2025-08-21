@@ -1,7 +1,7 @@
 package com.tome.bootcamp.application.services.dtos
 
 // Output DTOs
-data class PublisherDto(
+data class ReadPublisherDto(
     val id: Long,
     val name: String,
     val bookIds: Set<Long> = emptySet(),

@@ -1,12 +1,13 @@
-package com.tome.bootcamp.application.services.converter.toDto
+package com.tome.bootcamp.application.services.converter.fromDto
 
-import com.tome.bootcamp.application.services.dtos.CreateBookDto
+import com.tome.bootcamp.application.services.dtos.ReadBookDto
 import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.services.BaseConverter
 
-class BookCreateDtoConverter : BaseConverter<CreateBookDto, Book> {
-    override fun convert(dto: CreateBookDto): Book =
+class BookReadDtoConverter : BaseConverter<ReadBookDto, Book> {
+    override fun convert(dto: ReadBookDto): Book =
         Book(
+            id = dto.id,
             title = dto.title,
             isbn = dto.isbn,
             releaseDate = dto.releaseDate,

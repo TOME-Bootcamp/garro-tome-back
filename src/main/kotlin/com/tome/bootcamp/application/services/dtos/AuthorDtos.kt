@@ -1,7 +1,7 @@
 package com.tome.bootcamp.application.services.dtos
 
 // Output DTOs
-data class AuthorDto(
+data class ReadAuthorDto(
     val id: Long,
     val name: String,
     val surname: String,

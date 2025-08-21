@@ -8,12 +8,12 @@ import com.tome.bootcamp.domain.models.results.Result
 import com.tome.bootcamp.domain.services.BaseConverter
 import com.tome.bootcamp.domain.services.UpdateConverter
 
-data class DefaultUpdateService<InputDTO, OutputDTO, Model>(
-    val repository: Repository<Model>,
-    val readDtoConverter: BaseConverter<OutputDTO, Model>,
-    val updateDtoConverter: UpdateConverter<InputDTO, Model>,
-    val modelConverter: BaseConverter<Model, OutputDTO>,
-    val readService: ReadService<OutputDTO>,
+class DefaultUpdateService<InputDTO, OutputDTO, Model>(
+    private val repository: Repository<Model>,
+    private val readDtoConverter: BaseConverter<OutputDTO, Model>,
+    private val updateDtoConverter: UpdateConverter<InputDTO, Model>,
+    private val modelConverter: BaseConverter<Model, OutputDTO>,
+    private val readService: ReadService<OutputDTO>,
 ) : UpdateService<InputDTO, OutputDTO> {
     override fun update(
         id: Long,

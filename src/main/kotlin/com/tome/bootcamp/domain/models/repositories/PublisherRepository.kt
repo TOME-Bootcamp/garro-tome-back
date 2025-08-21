@@ -4,5 +4,5 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.models.publisher.Publisher
 
 interface PublisherRepository : Repository<Publisher> {
-    fun findBooks(): Set<Book>
+    fun findBooks(id: Long): Collection<Book>
 }

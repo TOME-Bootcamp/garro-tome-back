@@ -5,15 +5,14 @@ import com.tome.bootcamp.domain.models.results.CorrectResult
 import com.tome.bootcamp.domain.models.results.IncorrectResult
 import com.tome.bootcamp.domain.models.results.Result
 
-data class DefaultDeleteService<M>(
-    val repository: Repository<M>,
+class DefaultDeleteService<M>(
+    private val repository: Repository<M>,
 ) : DeleteService<Long> {
-    override fun delete(id: Long): Result<Long> {
+    override fun delete(id: Long): Result<Long> =
         try {
             repository.deleteById(id)
-            return CorrectResult<Long>(id)
+            CorrectResult<Long>(id)
         } catch (ex: Exception) {
-            return IncorrectResult(ex.message.toString())
+            IncorrectResult(ex.message.toString())
         }
-    }
 }

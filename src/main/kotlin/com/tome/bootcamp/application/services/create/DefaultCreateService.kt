@@ -6,21 +6,20 @@ import com.tome.bootcamp.domain.models.results.IncorrectResult
 import com.tome.bootcamp.domain.models.results.Result
 import com.tome.bootcamp.domain.services.BaseConverter
 
-data class DefaultCreateService<InputDTO, OutputDTO, Model>(
-    val repository: Repository<Model>,
-    val createDtoConverter: BaseConverter<InputDTO, Model>,
-    val modelConverter: BaseConverter<Model, OutputDTO>,
+class DefaultCreateService<InputDTO, OutputDTO, Model>(
+    private val repository: Repository<Model>,
+    private val createDtoConverter: BaseConverter<InputDTO, Model>,
+    private val modelConverter: BaseConverter<Model, OutputDTO>,
 ) : CreateService<InputDTO, OutputDTO> {
-    override fun create(dtoEntity: InputDTO): Result<OutputDTO> {
+    override fun create(dtoEntity: InputDTO): Result<OutputDTO> =
         try {
             val modelEntity: Model? = repository.save(createDtoConverter.convert(dtoEntity))
-            return if (modelEntity != null) {
+            if (modelEntity != null) {
                 CorrectResult<OutputDTO>(modelConverter.convert(modelEntity))
             } else {
                 IncorrectResult("Saving returned a null value")
             }
         } catch (exception: Exception) {
-            return IncorrectResult(exception.message.toString())
+            IncorrectResult(exception.message ?: "Unknown error")
         }
-    }
 }

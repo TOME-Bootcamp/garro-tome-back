@@ -1,4 +1,4 @@
-package com.tome.bootcamp.application.services.converter.toModel
+package com.tome.bootcamp.application.services.converter.fromModel
 
 import com.tome.bootcamp.domain.services.BaseConverter
 
