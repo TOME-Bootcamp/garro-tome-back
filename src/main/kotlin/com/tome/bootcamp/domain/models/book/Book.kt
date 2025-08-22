@@ -3,7 +3,7 @@ package com.tome.bootcamp.domain.models.book
 import com.tome.bootcamp.domain.models.results.CorrectResult
 import com.tome.bootcamp.domain.models.results.IncorrectResult
 import com.tome.bootcamp.domain.models.results.Result
-import com.tome.bootcamp.infrastructure.jpa.Language
+import com.tome.bootcamp.infrastructure.jpa.entities.Language
 import java.time.LocalDate
 
 data class Book(

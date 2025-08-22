@@ -2,7 +2,7 @@ package com.tome.bootcamp.infrastructure.jpa.converters.fromDomain
 
 import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.services.BaseConverter
-import com.tome.bootcamp.infrastructure.jpa.BookEntity
+import com.tome.bootcamp.infrastructure.jpa.entities.BookEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.author.SpringDataAuthorRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.publisher.SpringDataPublisherRepository
 import org.springframework.stereotype.Service

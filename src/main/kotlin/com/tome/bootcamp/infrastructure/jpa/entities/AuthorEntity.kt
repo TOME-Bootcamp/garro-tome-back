@@ -1,4 +1,4 @@
-package com.tome.bootcamp.infrastructure.jpa
+package com.tome.bootcamp.infrastructure.jpa.entities
 
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue

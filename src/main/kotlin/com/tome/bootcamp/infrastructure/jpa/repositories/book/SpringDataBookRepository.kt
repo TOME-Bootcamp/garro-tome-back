@@ -1,7 +1,7 @@
 package com.tome.bootcamp.infrastructure.jpa.repositories.book
 
-import com.tome.bootcamp.infrastructure.jpa.BookEntity
-import com.tome.bootcamp.infrastructure.jpa.TagEntity
+import com.tome.bootcamp.infrastructure.jpa.entities.BookEntity
+import com.tome.bootcamp.infrastructure.jpa.entities.TagEntity
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface SpringDataBookRepository : JpaRepository<BookEntity, Long> {

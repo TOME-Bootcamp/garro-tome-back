@@ -1,6 +1,6 @@
 package com.tome.bootcamp.application.services.dtos
 
-import com.tome.bootcamp.infrastructure.jpa.Language
+import com.tome.bootcamp.infrastructure.jpa.entities.Language
 import java.time.LocalDate
 
 // Output DTOs

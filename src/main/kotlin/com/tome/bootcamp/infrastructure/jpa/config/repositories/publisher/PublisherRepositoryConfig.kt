@@ -4,9 +4,9 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.models.publisher.Publisher
 import com.tome.bootcamp.domain.models.repositories.PublisherRepository
 import com.tome.bootcamp.domain.services.BaseConverter
-import com.tome.bootcamp.infrastructure.jpa.BookEntity
-import com.tome.bootcamp.infrastructure.jpa.PublisherEntity
 import com.tome.bootcamp.infrastructure.jpa.config.repositories.RepositoriesConfig
+import com.tome.bootcamp.infrastructure.jpa.entities.BookEntity
+import com.tome.bootcamp.infrastructure.jpa.entities.PublisherEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.book.SpringDataBookRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.publisher.DefaultJpaPublisherRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.publisher.SpringDataPublisherRepository

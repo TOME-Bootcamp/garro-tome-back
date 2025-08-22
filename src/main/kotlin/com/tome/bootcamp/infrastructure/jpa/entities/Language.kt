@@ -1,4 +1,4 @@
-package com.tome.bootcamp.infrastructure.jpa
+package com.tome.bootcamp.infrastructure.jpa.entities
 
 enum class Language {
     ENGLISH,

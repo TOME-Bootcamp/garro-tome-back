@@ -4,9 +4,9 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.models.repositories.TagRepository
 import com.tome.bootcamp.domain.models.tag.Tag
 import com.tome.bootcamp.domain.services.BaseConverter
-import com.tome.bootcamp.infrastructure.jpa.BookEntity
-import com.tome.bootcamp.infrastructure.jpa.TagEntity
 import com.tome.bootcamp.infrastructure.jpa.config.repositories.RepositoriesConfig
+import com.tome.bootcamp.infrastructure.jpa.entities.BookEntity
+import com.tome.bootcamp.infrastructure.jpa.entities.TagEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.book.SpringDataBookRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.tag.DefaultJpaTagRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.tag.SpringDataTagRepository
