@@ -27,17 +27,17 @@ class PublisherServiceConfig(
     private val readDtoConverter: BaseConverter<ReadPublisherDto, Publisher>,
     private val modelConverter: BaseConverter<Publisher, ReadPublisherDto>,
 ) : ServiceConfig<CreatePublisherDto, ReadPublisherDto, UpdatePublisherDto> {
-    @Bean
+    @Bean("createPublisherService")
     override fun createService(): CreateService<CreatePublisherDto, ReadPublisherDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
-    @Bean
+    @Bean("readPublisherService")
     override fun readService(): ReadService<Long, ReadPublisherDto> = DefaultReadService(repository, modelConverter)
 
-    @Bean
+    @Bean("updatePublisherService")
     override fun updateService(): UpdateService<UpdatePublisherDto, ReadPublisherDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
-    @Bean
+    @Bean("deletePublisherService")
     override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Publisher>(repository)
 }

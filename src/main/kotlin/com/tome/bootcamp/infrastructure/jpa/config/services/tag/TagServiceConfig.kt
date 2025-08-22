@@ -27,17 +27,17 @@ class TagServiceConfig(
     private val readDtoConverter: BaseConverter<ReadTagDto, Tag>,
     private val modelConverter: BaseConverter<Tag, ReadTagDto>,
 ) : ServiceConfig<CreateTagDto, ReadTagDto, UpdateTagDto> {
-    @Bean
+    @Bean("createTagService")
     override fun createService(): CreateService<CreateTagDto, ReadTagDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
-    @Bean
+    @Bean("readTagService")
     override fun readService(): ReadService<Long, ReadTagDto> = DefaultReadService(repository, modelConverter)
 
-    @Bean
+    @Bean("updateTagService")
     override fun updateService(): UpdateService<UpdateTagDto, ReadTagDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
-    @Bean
+    @Bean("deleteTagService")
     override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Tag>(repository)
 }

@@ -27,17 +27,17 @@ class AuthorServiceConfig(
     private val readDtoConverter: BaseConverter<ReadAuthorDto, Author>,
     private val modelConverter: BaseConverter<Author, ReadAuthorDto>,
 ) : ServiceConfig<CreateAuthorDto, ReadAuthorDto, UpdateAuthorDto> {
-    @Bean
+    @Bean("createAuthorService")
     override fun createService(): CreateService<CreateAuthorDto, ReadAuthorDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
-    @Bean
+    @Bean("readAuthorService")
     override fun readService(): ReadService<Long, ReadAuthorDto> = DefaultReadService(repository, modelConverter)
 
-    @Bean
+    @Bean("updateAuthorService")
     override fun updateService(): UpdateService<UpdateAuthorDto, ReadAuthorDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
-    @Bean
+    @Bean("deleteAuthorService")
     override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Author>(repository)
 }

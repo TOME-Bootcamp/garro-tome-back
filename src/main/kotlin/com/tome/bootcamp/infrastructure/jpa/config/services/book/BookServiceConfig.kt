@@ -27,17 +27,17 @@ class BookServiceConfig(
     private val readDtoConverter: BaseConverter<ReadBookDto, Book>,
     private val modelConverter: BaseConverter<Book, ReadBookDto>,
 ) : ServiceConfig<CreateBookDto, ReadBookDto, UpdateBookDto> {
-    @Bean
+    @Bean("createBookService")
     override fun createService(): CreateService<CreateBookDto, ReadBookDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
-    @Bean
+    @Bean("readBookService")
     override fun readService(): ReadService<Long, ReadBookDto> = DefaultReadService(repository, modelConverter)
 
-    @Bean
+    @Bean("updateBookService")
     override fun updateService(): UpdateService<UpdateBookDto, ReadBookDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
-    @Bean
+    @Bean("deleteBookService")
     override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Book>(repository)
 }
