@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController
 class PublisherController(
     private val createPublisherService: CreateService<CreatePublisherDto, ReadPublisherDto>,
     private val readPublisherService: ReadService<Long, ReadPublisherDto>,
-    private val updatePublisherService: UpdateService<UpdatePublisherDto, ReadPublisherDto>,
+    private val updatePublisherService: UpdateService<Long, UpdatePublisherDto, ReadPublisherDto>,
     private val deletePublisherService: DeleteService<Long>,
 ) : BaseController<CreatePublisherDto, ReadPublisherDto> {
     @GetMapping

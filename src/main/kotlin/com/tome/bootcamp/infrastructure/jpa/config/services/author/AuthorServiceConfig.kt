@@ -2,8 +2,8 @@ package com.tome.bootcamp.infrastructure.jpa.config.services.author
 
 import com.tome.bootcamp.application.services.create.CreateService
 import com.tome.bootcamp.application.services.create.DefaultCreateService
+import com.tome.bootcamp.application.services.delete.DefaultDeleteService
 import com.tome.bootcamp.application.services.delete.DeleteService
-import com.tome.bootcamp.application.services.delete.LongDeleteService
 import com.tome.bootcamp.application.services.dtos.CreateAuthorDto
 import com.tome.bootcamp.application.services.dtos.ReadAuthorDto
 import com.tome.bootcamp.application.services.dtos.UpdateAuthorDto
@@ -39,5 +39,5 @@ class AuthorServiceConfig(
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
     @Bean("deleteAuthorService")
-    override fun deleteService(): DeleteService<Long> = LongDeleteService<Long, Author>(repository)
+    override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Long, Author>(repository)
 }

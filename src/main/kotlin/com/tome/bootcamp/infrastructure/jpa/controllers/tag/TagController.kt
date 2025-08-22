@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController
 class TagController(
     private val createTagService: CreateService<CreateTagDto, ReadTagDto>,
     private val readTagService: ReadService<Long, ReadTagDto>,
-    private val updateTagService: UpdateService<UpdateTagDto, ReadTagDto>,
+    private val updateTagService: UpdateService<Long, UpdateTagDto, ReadTagDto>,
     private val deleteTagService: DeleteService<Long>,
 ) : BaseController<CreateTagDto, ReadTagDto> {
     @GetMapping

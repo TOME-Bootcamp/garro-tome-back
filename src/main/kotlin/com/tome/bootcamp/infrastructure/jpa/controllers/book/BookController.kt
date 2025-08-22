@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController
 class BookController(
     private val createBookService: CreateService<CreateBookDto, ReadBookDto>,
     private val readBookService: ReadService<Long, ReadBookDto>,
-    private val updateBookService: UpdateService<UpdateBookDto, ReadBookDto>,
+    private val updateBookService: UpdateService<Long, UpdateBookDto, ReadBookDto>,
     private val deleteBookService: DeleteService<Long>,
 ) : BaseController<CreateBookDto, ReadBookDto> {
     @GetMapping

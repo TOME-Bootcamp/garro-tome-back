@@ -25,6 +25,6 @@ class BookConverterConfig : ConverterConfig<CreateBookDto, ReadBookDto, UpdateBo
     @Bean("updateDtoToBookConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdateBookDto, Book> = BookUpdateDtoConverter()
 
-    @Bean("authorToReadDtoConverter")
+    @Bean("bookToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Book, ReadBookDto> = BookModelConverter()
 }

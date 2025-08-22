@@ -2,8 +2,8 @@ package com.tome.bootcamp.infrastructure.jpa.config.services.publisher
 
 import com.tome.bootcamp.application.services.create.CreateService
 import com.tome.bootcamp.application.services.create.DefaultCreateService
+import com.tome.bootcamp.application.services.delete.DefaultDeleteService
 import com.tome.bootcamp.application.services.delete.DeleteService
-import com.tome.bootcamp.application.services.delete.LongDeleteService
 import com.tome.bootcamp.application.services.dtos.CreatePublisherDto
 import com.tome.bootcamp.application.services.dtos.ReadPublisherDto
 import com.tome.bootcamp.application.services.dtos.UpdatePublisherDto
@@ -39,5 +39,5 @@ class PublisherServiceConfig(
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
     @Bean("deletePublisherService")
-    override fun deleteService(): DeleteService<Long> = LongDeleteService<Long, Publisher>(repository)
+    override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Long, Publisher>(repository)
 }

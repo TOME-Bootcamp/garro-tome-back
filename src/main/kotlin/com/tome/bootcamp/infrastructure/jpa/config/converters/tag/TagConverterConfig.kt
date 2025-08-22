@@ -25,6 +25,6 @@ class TagConverterConfig : ConverterConfig<CreateTagDto, ReadTagDto, UpdateTagDt
     @Bean("updateDtoToTagConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdateTagDto, Tag> = TagUpdateDtoConverter()
 
-    @Bean("authorToReadDtoConverter")
+    @Bean("tagToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Tag, ReadTagDto> = TagModelConverter()
 }

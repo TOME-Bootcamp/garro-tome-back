@@ -25,6 +25,6 @@ class PublisherConverterConfig : ConverterConfig<CreatePublisherDto, ReadPublish
     @Bean("updateDtoToPublisherConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdatePublisherDto, Publisher> = PublisherUpdateDtoConverter()
 
-    @Bean("authorToReadDtoConverter")
+    @Bean("publisherToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Publisher, ReadPublisherDto> = PublisherModelConverter()
 }

@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController
 class AuthorController(
     private val createAuthorService: CreateService<CreateAuthorDto, ReadAuthorDto>,
     private val readAuthorService: ReadService<Long, ReadAuthorDto>,
-    private val updateAuthorService: UpdateService<UpdateAuthorDto, ReadAuthorDto>,
+    private val updateAuthorService: UpdateService<Long, UpdateAuthorDto, ReadAuthorDto>,
     private val deleteAuthorService: DeleteService<Long>,
 ) : BaseController<CreateAuthorDto, ReadAuthorDto> {
     @GetMapping

@@ -2,8 +2,8 @@ package com.tome.bootcamp.infrastructure.jpa.config.services.book
 
 import com.tome.bootcamp.application.services.create.CreateService
 import com.tome.bootcamp.application.services.create.DefaultCreateService
+import com.tome.bootcamp.application.services.delete.DefaultDeleteService
 import com.tome.bootcamp.application.services.delete.DeleteService
-import com.tome.bootcamp.application.services.delete.LongDeleteService
 import com.tome.bootcamp.application.services.dtos.CreateBookDto
 import com.tome.bootcamp.application.services.dtos.ReadBookDto
 import com.tome.bootcamp.application.services.dtos.UpdateBookDto
@@ -39,5 +39,5 @@ class BookServiceConfig(
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
     @Bean("deleteBookService")
-    override fun deleteService(): DeleteService<Long> = LongDeleteService<Long, Book>(repository)
+    override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Long, Book>(repository)
 }
