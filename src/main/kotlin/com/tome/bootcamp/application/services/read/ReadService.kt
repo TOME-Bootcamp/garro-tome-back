@@ -1,9 +1,7 @@
 package com.tome.bootcamp.application.services.read
 
-import com.tome.bootcamp.domain.models.results.Result
+interface ReadService<IdType, OutputDTO> {
+    fun readById(id: IdType): OutputDTO?
 
-interface ReadService<OutputDTO> {
-    fun readById(id: Long): Result<OutputDTO>
-
-    fun readAll(): Result<Collection<OutputDTO>>
+    fun readAll(): Collection<OutputDTO>
 }

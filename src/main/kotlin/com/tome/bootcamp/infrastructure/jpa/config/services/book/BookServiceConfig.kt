@@ -32,7 +32,7 @@ class BookServiceConfig(
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
     @Bean
-    override fun readService(): ReadService<ReadBookDto> = DefaultReadService(repository, modelConverter)
+    override fun readService(): ReadService<Long, ReadBookDto> = DefaultReadService(repository, modelConverter)
 
     @Bean
     override fun updateService(): UpdateService<UpdateBookDto, ReadBookDto> =

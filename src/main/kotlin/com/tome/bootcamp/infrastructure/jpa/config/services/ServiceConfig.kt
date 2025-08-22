@@ -8,7 +8,7 @@ import com.tome.bootcamp.application.services.update.UpdateService
 interface ServiceConfig<CreateDTO, ReadDTO, UpdateDTO> {
     fun createService(): CreateService<CreateDTO, ReadDTO>
 
-    fun readService(): ReadService<ReadDTO>
+    fun readService(): ReadService<Long, ReadDTO>
 
     fun updateService(): UpdateService<UpdateDTO, ReadDTO>
 

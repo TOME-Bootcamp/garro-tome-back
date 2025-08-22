@@ -32,7 +32,7 @@ class PublisherServiceConfig(
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
     @Bean
-    override fun readService(): ReadService<ReadPublisherDto> = DefaultReadService(repository, modelConverter)
+    override fun readService(): ReadService<Long, ReadPublisherDto> = DefaultReadService(repository, modelConverter)
 
     @Bean
     override fun updateService(): UpdateService<UpdatePublisherDto, ReadPublisherDto> =

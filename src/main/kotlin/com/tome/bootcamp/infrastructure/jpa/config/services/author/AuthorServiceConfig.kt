@@ -32,7 +32,7 @@ class AuthorServiceConfig(
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
     @Bean
-    override fun readService(): ReadService<ReadAuthorDto> = DefaultReadService(repository, modelConverter)
+    override fun readService(): ReadService<Long, ReadAuthorDto> = DefaultReadService(repository, modelConverter)
 
     @Bean
     override fun updateService(): UpdateService<UpdateAuthorDto, ReadAuthorDto> =

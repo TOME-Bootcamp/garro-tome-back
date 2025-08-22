@@ -32,7 +32,7 @@ class TagServiceConfig(
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
     @Bean
-    override fun readService(): ReadService<ReadTagDto> = DefaultReadService(repository, modelConverter)
+    override fun readService(): ReadService<Long, ReadTagDto> = DefaultReadService(repository, modelConverter)
 
     @Bean
     override fun updateService(): UpdateService<UpdateTagDto, ReadTagDto> =
