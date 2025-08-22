@@ -1,5 +1,5 @@
 package com.tome.bootcamp.application.services.delete
 
-interface DeleteService<OutputDTO> {
-    fun delete(id: Long): OutputDTO
+interface DeleteService<IdType> {
+    fun delete(id: IdType): IdType
 }

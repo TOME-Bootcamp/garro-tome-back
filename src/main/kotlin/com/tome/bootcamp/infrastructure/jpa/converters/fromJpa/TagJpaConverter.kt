@@ -11,6 +11,5 @@ class TagJpaConverter : BaseConverter<TagEntity, Tag> {
         Tag(
             id = original.id,
             name = original.name,
-            bookIds = (original.books.map { requireNotNull(it.id) { "Book id cannot be null." } }).toSet(),
         )
 }

@@ -2,10 +2,10 @@ package com.tome.bootcamp.application.services.delete
 
 import com.tome.bootcamp.domain.models.repositories.Repository
 
-class DefaultDeleteService<M>(
-    private val repository: Repository<M>,
-) : DeleteService<Long> {
-    override fun delete(id: Long): Long {
+class LongDeleteService<IdType, Model>(
+    private val repository: Repository<IdType, Model>,
+) : DeleteService<IdType> {
+    override fun delete(id: IdType): IdType {
         repository.deleteById(id)
         return id
     }

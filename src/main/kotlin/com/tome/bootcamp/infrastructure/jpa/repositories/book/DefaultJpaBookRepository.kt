@@ -30,7 +30,7 @@ class DefaultJpaBookRepository(
     private val toMultipleBookDomainConverter: MultipleConverter<BookEntity, Book> = MultipleConverter(toBookDomainConverter),
     private val toMultipleTagDomainConverter: MultipleConverter<TagEntity, Tag> = MultipleConverter(toTagDomainConverter),
     private val toBookJpaConverter: BaseConverter<Book, BookEntity>,
-) : BookRepository {
+) : BookRepository<Long> {
     override fun save(entity: Book): Book {
         val repoBook: BookEntity = bookRepository.save(toBookJpaConverter.convert(entity))
         return toBookDomainConverter.convert(repoBook)

@@ -2,8 +2,8 @@ package com.tome.bootcamp.infrastructure.jpa.config.services.publisher
 
 import com.tome.bootcamp.application.services.create.CreateService
 import com.tome.bootcamp.application.services.create.DefaultCreateService
-import com.tome.bootcamp.application.services.delete.DefaultDeleteService
 import com.tome.bootcamp.application.services.delete.DeleteService
+import com.tome.bootcamp.application.services.delete.LongDeleteService
 import com.tome.bootcamp.application.services.dtos.CreatePublisherDto
 import com.tome.bootcamp.application.services.dtos.ReadPublisherDto
 import com.tome.bootcamp.application.services.dtos.UpdatePublisherDto
@@ -21,12 +21,12 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class PublisherServiceConfig(
-    private val repository: PublisherRepository,
+    private val repository: PublisherRepository<Long>,
     private val createDtoConverter: BaseConverter<CreatePublisherDto, Publisher>,
     private val updateDtoConverter: UpdateConverter<UpdatePublisherDto, Publisher>,
     private val readDtoConverter: BaseConverter<ReadPublisherDto, Publisher>,
     private val modelConverter: BaseConverter<Publisher, ReadPublisherDto>,
-) : ServiceConfig<CreatePublisherDto, ReadPublisherDto, UpdatePublisherDto> {
+) : ServiceConfig<Long, CreatePublisherDto, ReadPublisherDto, UpdatePublisherDto> {
     @Bean("createPublisherService")
     override fun createService(): CreateService<CreatePublisherDto, ReadPublisherDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
@@ -35,9 +35,9 @@ class PublisherServiceConfig(
     override fun readService(): ReadService<Long, ReadPublisherDto> = DefaultReadService(repository, modelConverter)
 
     @Bean("updatePublisherService")
-    override fun updateService(): UpdateService<UpdatePublisherDto, ReadPublisherDto> =
+    override fun updateService(): UpdateService<Long, UpdatePublisherDto, ReadPublisherDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
     @Bean("deletePublisherService")
-    override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Publisher>(repository)
+    override fun deleteService(): DeleteService<Long> = LongDeleteService<Long, Publisher>(repository)
 }

@@ -21,7 +21,7 @@ class DefaultJpaTagRepository(
     private val multipleToBookDomainConverter: MultipleConverter<BookEntity, Book> = MultipleConverter(toBookDomainConverter),
     private val toTagJpaConverter: BaseConverter<Tag, TagEntity>,
     private val toMultipleTagJpaConverter: MultipleConverter<Tag, TagEntity> = MultipleConverter(toTagJpaConverter),
-) : TagRepository {
+) : TagRepository<Long> {
     override fun save(entity: Tag): Tag {
         val repoTag: TagEntity = springTagRepository.save(toTagJpaConverter.convert(entity))
         return toTagDomainConverter.convert(repoTag)

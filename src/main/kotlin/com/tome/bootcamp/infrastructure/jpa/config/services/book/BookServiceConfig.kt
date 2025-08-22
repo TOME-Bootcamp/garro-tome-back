@@ -2,8 +2,8 @@ package com.tome.bootcamp.infrastructure.jpa.config.services.book
 
 import com.tome.bootcamp.application.services.create.CreateService
 import com.tome.bootcamp.application.services.create.DefaultCreateService
-import com.tome.bootcamp.application.services.delete.DefaultDeleteService
 import com.tome.bootcamp.application.services.delete.DeleteService
+import com.tome.bootcamp.application.services.delete.LongDeleteService
 import com.tome.bootcamp.application.services.dtos.CreateBookDto
 import com.tome.bootcamp.application.services.dtos.ReadBookDto
 import com.tome.bootcamp.application.services.dtos.UpdateBookDto
@@ -21,12 +21,12 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class BookServiceConfig(
-    private val repository: BookRepository,
+    private val repository: BookRepository<Long>,
     private val createDtoConverter: BaseConverter<CreateBookDto, Book>,
     private val updateDtoConverter: UpdateConverter<UpdateBookDto, Book>,
     private val readDtoConverter: BaseConverter<ReadBookDto, Book>,
     private val modelConverter: BaseConverter<Book, ReadBookDto>,
-) : ServiceConfig<CreateBookDto, ReadBookDto, UpdateBookDto> {
+) : ServiceConfig<Long, CreateBookDto, ReadBookDto, UpdateBookDto> {
     @Bean("createBookService")
     override fun createService(): CreateService<CreateBookDto, ReadBookDto> =
         DefaultCreateService(repository, createDtoConverter, modelConverter)
@@ -35,9 +35,9 @@ class BookServiceConfig(
     override fun readService(): ReadService<Long, ReadBookDto> = DefaultReadService(repository, modelConverter)
 
     @Bean("updateBookService")
-    override fun updateService(): UpdateService<UpdateBookDto, ReadBookDto> =
+    override fun updateService(): UpdateService<Long, UpdateBookDto, ReadBookDto> =
         DefaultUpdateService(repository, readDtoConverter, updateDtoConverter, modelConverter, readService())
 
     @Bean("deleteBookService")
-    override fun deleteService(): DeleteService<Long> = DefaultDeleteService<Book>(repository)
+    override fun deleteService(): DeleteService<Long> = LongDeleteService<Long, Book>(repository)
 }

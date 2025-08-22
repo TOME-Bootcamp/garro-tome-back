@@ -1,8 +1,8 @@
 package com.tome.bootcamp.application.services.update
 
-interface UpdateService<InputDTO, OutputDTO> {
+interface UpdateService<IdType, InputDTO, OutputDTO> {
     fun update(
-        id: Long,
+        id: IdType,
         entity: InputDTO,
     ): OutputDTO
 }

@@ -3,8 +3,8 @@ package com.tome.bootcamp.application.services.create
 import com.tome.bootcamp.domain.models.repositories.Repository
 import com.tome.bootcamp.domain.services.BaseConverter
 
-class DefaultCreateService<InputDTO, OutputDTO, Model>(
-    private val repository: Repository<Model>,
+class DefaultCreateService<IdType, InputDTO, OutputDTO, Model>(
+    private val repository: Repository<IdType, Model>,
     private val createDtoConverter: BaseConverter<InputDTO, Model>,
     private val modelConverter: BaseConverter<Model, OutputDTO>,
 ) : CreateService<InputDTO, OutputDTO> {

@@ -12,6 +12,5 @@ class AuthorJpaConverter : BaseConverter<AuthorEntity, Author> {
             id = original.id,
             name = original.name,
             surname = original.surname,
-            bookIds = (original.books.map { requireNotNull(it.id) { "Book id cannot be null." } }).toSet(),
         )
 }

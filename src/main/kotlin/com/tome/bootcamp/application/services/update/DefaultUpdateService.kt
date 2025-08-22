@@ -5,15 +5,15 @@ import com.tome.bootcamp.domain.models.repositories.Repository
 import com.tome.bootcamp.domain.services.BaseConverter
 import com.tome.bootcamp.domain.services.UpdateConverter
 
-class DefaultUpdateService<InputDTO, OutputDTO, Model>(
-    private val repository: Repository<Model>,
+class DefaultUpdateService<IdType, InputDTO, OutputDTO, Model>(
+    private val repository: Repository<IdType, Model>,
     private val readDtoConverter: BaseConverter<OutputDTO, Model>,
     private val updateDtoConverter: UpdateConverter<InputDTO, Model>,
     private val modelConverter: BaseConverter<Model, OutputDTO>,
-    private val readService: ReadService<Long, OutputDTO>,
-) : UpdateService<InputDTO, OutputDTO> {
+    private val readService: ReadService<IdType, OutputDTO>,
+) : UpdateService<IdType, InputDTO, OutputDTO> {
     override fun update(
-        id: Long,
+        id: IdType,
         entity: InputDTO,
     ): OutputDTO {
         val readResult = readService.readById(id) ?: throw NoSuchElementException("Not found element with id: $id")

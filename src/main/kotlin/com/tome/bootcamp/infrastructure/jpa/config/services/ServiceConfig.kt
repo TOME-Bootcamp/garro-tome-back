@@ -5,12 +5,12 @@ import com.tome.bootcamp.application.services.delete.DeleteService
 import com.tome.bootcamp.application.services.read.ReadService
 import com.tome.bootcamp.application.services.update.UpdateService
 
-interface ServiceConfig<CreateDTO, ReadDTO, UpdateDTO> {
+interface ServiceConfig<IdType, CreateDTO, ReadDTO, UpdateDTO> {
     fun createService(): CreateService<CreateDTO, ReadDTO>
 
-    fun readService(): ReadService<Long, ReadDTO>
+    fun readService(): ReadService<IdType, ReadDTO>
 
-    fun updateService(): UpdateService<UpdateDTO, ReadDTO>
+    fun updateService(): UpdateService<IdType, UpdateDTO, ReadDTO>
 
-    fun deleteService(): DeleteService<Long>
+    fun deleteService(): DeleteService<IdType>
 }

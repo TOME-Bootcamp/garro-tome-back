@@ -1,11 +1,11 @@
 package com.tome.bootcamp.domain.models.repositories
 
-interface Repository<T> {
-    fun save(entity: T): T
+interface Repository<IdType, Model> {
+    fun save(entity: Model): Model
 
-    fun findById(id: Long): T?
+    fun findById(id: IdType): Model?
 
-    fun findAll(): Collection<T>
+    fun findAll(): Collection<Model>
 
-    fun deleteById(id: Long)
+    fun deleteById(id: IdType)
 }

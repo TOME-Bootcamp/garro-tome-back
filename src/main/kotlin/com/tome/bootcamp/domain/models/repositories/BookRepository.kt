@@ -5,10 +5,10 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.models.publisher.Publisher
 import com.tome.bootcamp.domain.models.tag.Tag
 
-interface BookRepository : Repository<Book> {
-    fun findAuthor(id: Long): Author?
+interface BookRepository<IdType> : Repository<IdType, Book> {
+    fun findAuthor(id: IdType): Author?
 
-    fun findPublisher(id: Long): Publisher?
+    fun findPublisher(id: IdType): Publisher?
 
-    fun findTags(ids: Collection<Long>): Collection<Tag>
+    fun findTags(ids: Collection<IdType>): Collection<Tag>
 }

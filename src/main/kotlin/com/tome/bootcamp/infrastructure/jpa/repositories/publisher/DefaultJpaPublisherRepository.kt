@@ -21,7 +21,7 @@ class DefaultJpaPublisherRepository(
     private val toBookDomainConverter: BaseConverter<BookEntity, Book>,
     private val multipleToBookDomainConverter: MultipleConverter<BookEntity, Book> = MultipleConverter(toBookDomainConverter),
     private val toPublisherJpaConverter: BaseConverter<Publisher, PublisherEntity>,
-) : PublisherRepository {
+) : PublisherRepository<Long> {
     override fun save(entity: Publisher): Publisher {
         val repoPublisher: PublisherEntity = springPublisherRepository.save(toPublisherJpaConverter.convert(entity))
         return toPublisherDomainConverter.convert(repoPublisher)
