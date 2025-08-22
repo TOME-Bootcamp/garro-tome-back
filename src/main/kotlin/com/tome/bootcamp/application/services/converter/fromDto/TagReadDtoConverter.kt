@@ -5,9 +5,9 @@ import com.tome.bootcamp.domain.models.tag.Tag
 import com.tome.bootcamp.domain.services.BaseConverter
 
 class TagReadDtoConverter : BaseConverter<ReadTagDto, Tag> {
-    override fun convert(dto: ReadTagDto): Tag =
+    override fun convert(original: ReadTagDto): Tag =
         Tag(
-            id = dto.id,
-            name = dto.name,
+            id = original.id,
+            name = original.name,
         )
 }

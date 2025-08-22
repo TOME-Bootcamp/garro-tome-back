@@ -8,8 +8,10 @@ import com.tome.bootcamp.domain.services.BaseConverter
 import com.tome.bootcamp.infrastructure.jpa.BookEntity
 import com.tome.bootcamp.infrastructure.jpa.TagEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.book.SpringDataBookRepository
+import org.springframework.stereotype.Repository
 import kotlin.jvm.optionals.getOrNull
 
+@Repository
 class DefaultJpaTagRepository(
     private val springTagRepository: SpringDataTagRepository,
     private val springBookRepository: SpringDataBookRepository,

@@ -8,8 +8,10 @@ import com.tome.bootcamp.domain.services.BaseConverter
 import com.tome.bootcamp.infrastructure.jpa.BookEntity
 import com.tome.bootcamp.infrastructure.jpa.PublisherEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.book.SpringDataBookRepository
+import org.springframework.stereotype.Repository
 import kotlin.jvm.optionals.getOrNull
 
+@Repository
 class DefaultJpaPublisherRepository(
     private val springPublisherRepository: SpringDataPublisherRepository,
     private val springBookRepository: SpringDataBookRepository,

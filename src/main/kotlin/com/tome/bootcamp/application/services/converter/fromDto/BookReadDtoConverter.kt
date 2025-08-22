@@ -5,17 +5,17 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.services.BaseConverter
 
 class BookReadDtoConverter : BaseConverter<ReadBookDto, Book> {
-    override fun convert(dto: ReadBookDto): Book =
+    override fun convert(original: ReadBookDto): Book =
         Book(
-            id = dto.id,
-            title = dto.title,
-            isbn = dto.isbn,
-            releaseDate = dto.releaseDate,
-            pagesAmount = dto.pagesAmount,
-            coverUrl = dto.coverUrl,
-            synopsis = dto.synopsis,
-            language = dto.language,
-            authorId = dto.authorId,
-            publisherId = dto.publisherId,
+            id = original.id,
+            title = original.title,
+            isbn = original.isbn,
+            releaseDate = original.releaseDate,
+            pagesAmount = original.pagesAmount,
+            coverUrl = original.coverUrl,
+            synopsis = original.synopsis,
+            language = original.language,
+            authorId = original.authorId,
+            publisherId = original.publisherId,
         )
 }

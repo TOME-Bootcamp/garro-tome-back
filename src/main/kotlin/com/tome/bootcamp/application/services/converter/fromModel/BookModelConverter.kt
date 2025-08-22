@@ -5,18 +5,18 @@ import com.tome.bootcamp.domain.models.book.Book
 import com.tome.bootcamp.domain.services.BaseConverter
 
 class BookModelConverter : BaseConverter<Book, ReadBookDto> {
-    override fun convert(dto: Book): ReadBookDto =
+    override fun convert(original: Book): ReadBookDto =
         ReadBookDto(
-            id = requireNotNull(dto.id) { "Object id most not be null" },
-            isbn = dto.isbn,
-            title = dto.title,
-            releaseDate = dto.releaseDate,
-            pagesAmount = dto.pagesAmount,
-            coverUrl = dto.coverUrl,
-            synopsis = dto.synopsis,
-            language = dto.language,
-            publisherId = dto.publisherId,
-            authorId = dto.authorId,
-            tagIds = dto.tagIds,
+            id = requireNotNull(original.id) { "Object id most not be null" },
+            isbn = original.isbn,
+            title = original.title,
+            releaseDate = original.releaseDate,
+            pagesAmount = original.pagesAmount,
+            coverUrl = original.coverUrl,
+            synopsis = original.synopsis,
+            language = original.language,
+            publisherId = original.publisherId,
+            authorId = original.authorId,
+            tagIds = original.tagIds,
         )
 }

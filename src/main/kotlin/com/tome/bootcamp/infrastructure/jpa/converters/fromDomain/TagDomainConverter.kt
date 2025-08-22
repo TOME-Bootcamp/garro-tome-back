@@ -1,0 +1,14 @@
+package com.tome.bootcamp.infrastructure.jpa.converters.fromDomain
+
+import com.tome.bootcamp.domain.models.tag.Tag
+import com.tome.bootcamp.domain.services.BaseConverter
+import com.tome.bootcamp.infrastructure.jpa.TagEntity
+import org.springframework.stereotype.Service
+
+@Service
+class TagDomainConverter : BaseConverter<Tag, TagEntity> {
+    override fun convert(original: Tag): TagEntity =
+        TagEntity(
+            name = original.name,
+        )
+}

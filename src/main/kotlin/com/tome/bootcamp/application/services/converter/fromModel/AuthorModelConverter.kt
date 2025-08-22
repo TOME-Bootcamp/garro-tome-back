@@ -5,10 +5,10 @@ import com.tome.bootcamp.domain.models.author.Author
 import com.tome.bootcamp.domain.services.BaseConverter
 
 class AuthorModelConverter : BaseConverter<Author, ReadAuthorDto> {
-    override fun convert(dto: Author): ReadAuthorDto =
+    override fun convert(original: Author): ReadAuthorDto =
         ReadAuthorDto(
-            id = requireNotNull(dto.id) { "Author id cannot be null" },
-            name = dto.name,
-            surname = dto.surname,
+            id = requireNotNull(original.id) { "Author id cannot be null" },
+            name = original.name,
+            surname = original.surname,
         )
 }

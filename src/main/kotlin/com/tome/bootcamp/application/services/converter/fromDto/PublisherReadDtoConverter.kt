@@ -5,9 +5,9 @@ import com.tome.bootcamp.domain.models.publisher.Publisher
 import com.tome.bootcamp.domain.services.BaseConverter
 
 class PublisherReadDtoConverter : BaseConverter<ReadPublisherDto, Publisher> {
-    override fun convert(dto: ReadPublisherDto): Publisher =
+    override fun convert(original: ReadPublisherDto): Publisher =
         Publisher(
-            id = dto.id,
-            name = dto.name,
+            id = original.id,
+            name = original.name,
         )
 }

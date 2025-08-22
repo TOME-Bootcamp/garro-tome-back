@@ -14,9 +14,11 @@ import com.tome.bootcamp.infrastructure.jpa.TagEntity
 import com.tome.bootcamp.infrastructure.jpa.repositories.author.SpringDataAuthorRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.publisher.SpringDataPublisherRepository
 import com.tome.bootcamp.infrastructure.jpa.repositories.tag.SpringDataTagRepository
+import org.springframework.stereotype.Repository
 import kotlin.jvm.optionals.getOrNull
 
-class DefaultJpBookRepository(
+@Repository
+class DefaultJpaBookRepository(
     private val bookRepository: SpringDataBookRepository,
     private val authorRepository: SpringDataAuthorRepository,
     private val tagRepository: SpringDataTagRepository,
