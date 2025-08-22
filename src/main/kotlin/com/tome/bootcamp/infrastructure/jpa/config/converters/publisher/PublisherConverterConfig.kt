@@ -16,15 +16,15 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class PublisherConverterConfig : ConverterConfig<CreatePublisherDto, ReadPublisherDto, UpdatePublisherDto, Publisher> {
-    @Bean
+    @Bean("createDtoToPublisherConverter")
     override fun createDtoConverter(): BaseConverter<CreatePublisherDto, Publisher> = PublisherCreateDtoConverter()
 
-    @Bean
+    @Bean("readDtoToPublisherConverter")
     override fun readDtoConverter(): BaseConverter<ReadPublisherDto, Publisher> = PublisherReadDtoConverter()
 
-    @Bean
+    @Bean("updateDtoToPublisherConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdatePublisherDto, Publisher> = PublisherUpdateDtoConverter()
 
-    @Bean
+    @Bean("authorToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Publisher, ReadPublisherDto> = PublisherModelConverter()
 }

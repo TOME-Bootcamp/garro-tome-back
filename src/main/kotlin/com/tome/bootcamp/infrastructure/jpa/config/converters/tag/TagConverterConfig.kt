@@ -16,15 +16,15 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class TagConverterConfig : ConverterConfig<CreateTagDto, ReadTagDto, UpdateTagDto, Tag> {
-    @Bean
+    @Bean("createDtoToTagConverter")
     override fun createDtoConverter(): BaseConverter<CreateTagDto, Tag> = TagCreateDtoConverter()
 
-    @Bean
+    @Bean("readDtoToTagConverter")
     override fun readDtoConverter(): BaseConverter<ReadTagDto, Tag> = TagReadDtoConverter()
 
-    @Bean
+    @Bean("updateDtoToTagConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdateTagDto, Tag> = TagUpdateDtoConverter()
 
-    @Bean
+    @Bean("authorToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Tag, ReadTagDto> = TagModelConverter()
 }

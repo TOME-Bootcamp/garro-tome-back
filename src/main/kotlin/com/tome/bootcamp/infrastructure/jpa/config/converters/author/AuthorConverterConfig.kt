@@ -16,15 +16,15 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class AuthorConverterConfig : ConverterConfig<CreateAuthorDto, ReadAuthorDto, UpdateAuthorDto, Author> {
-    @Bean
+    @Bean("createDtoToAuthorConverter")
     override fun createDtoConverter(): BaseConverter<CreateAuthorDto, Author> = AuthorCreateDtoConverter()
 
-    @Bean
+    @Bean("readDtoToAuthorConverter")
     override fun readDtoConverter(): BaseConverter<ReadAuthorDto, Author> = AuthorReadDtoConverter()
 
-    @Bean
+    @Bean("updateDtoToAuthorConverter")
     override fun updateDtoConverter(): UpdateConverter<UpdateAuthorDto, Author> = AuthorUpdateDtoConverter()
 
-    @Bean
+    @Bean("authorToReadDtoConverter")
     override fun modelConverter(): BaseConverter<Author, ReadAuthorDto> = AuthorModelConverter()
 }
