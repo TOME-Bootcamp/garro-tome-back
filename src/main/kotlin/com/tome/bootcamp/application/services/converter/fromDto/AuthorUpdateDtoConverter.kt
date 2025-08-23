@@ -10,6 +10,7 @@ class AuthorUpdateDtoConverter : UpdateConverter<UpdateAuthorDto, Author> {
         original: Author,
     ): Author =
         Author(
+            id = original.id,
             name = dto.name ?: original.name,
             surname = dto.surname ?: original.surname,
         )

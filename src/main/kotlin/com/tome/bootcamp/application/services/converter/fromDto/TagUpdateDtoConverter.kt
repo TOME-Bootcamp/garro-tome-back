@@ -10,6 +10,7 @@ class TagUpdateDtoConverter : UpdateConverter<UpdateTagDto, Tag> {
         original: Tag,
     ): Tag =
         Tag(
+            id = original.id,
             name = dto.name ?: original.name,
         )
 }

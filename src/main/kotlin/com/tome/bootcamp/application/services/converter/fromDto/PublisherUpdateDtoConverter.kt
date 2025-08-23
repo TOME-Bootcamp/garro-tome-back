@@ -10,6 +10,7 @@ class PublisherUpdateDtoConverter : UpdateConverter<UpdatePublisherDto, Publishe
         original: Publisher,
     ): Publisher =
         Publisher(
+            original.id,
             name = dto.name ?: original.name,
         )
 }

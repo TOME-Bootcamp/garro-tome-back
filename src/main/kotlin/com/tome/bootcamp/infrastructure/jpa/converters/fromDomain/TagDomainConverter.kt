@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service
 class TagDomainConverter : BaseConverter<Tag, TagEntity> {
     override fun convert(original: Tag): TagEntity =
         TagEntity(
+            id = original.id,
             name = original.name,
         )
 }

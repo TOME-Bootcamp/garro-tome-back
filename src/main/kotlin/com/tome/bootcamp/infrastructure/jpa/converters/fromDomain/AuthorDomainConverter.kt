@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service
 class AuthorDomainConverter : BaseConverter<Author, AuthorEntity> {
     override fun convert(original: Author): AuthorEntity =
         AuthorEntity(
+            id = original.id,
             name = original.name,
             surname = original.surname,
         )

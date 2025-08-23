@@ -23,7 +23,7 @@ class BookDomainConverter(
             coverUrl = original.coverUrl,
             synopsis = original.synopsis,
             language = original.language,
-            author = requireNotNull(authorRepo.findById(original.authorId).getOrNull()) { "Author does not loaded." },
-            publisher = requireNotNull(publisherRepo.findById(original.authorId).getOrNull()) { "Author does not loaded." },
+            author = requireNotNull(authorRepo.findById(original.authorId).getOrNull()) { "Author does not exist." },
+            publisher = requireNotNull(publisherRepo.findById(original.publisherId).getOrNull()) { "Publisher does not exist." },
         )
 }

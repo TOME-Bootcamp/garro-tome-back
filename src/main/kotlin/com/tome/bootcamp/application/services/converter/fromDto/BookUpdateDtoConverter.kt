@@ -10,6 +10,7 @@ class BookUpdateDtoConverter : UpdateConverter<UpdateBookDto, Book> {
         original: Book,
     ): Book =
         Book(
+            id = original.id,
             title = dto.title ?: original.title,
             isbn = dto.isbn ?: original.isbn,
             releaseDate = dto.releaseDate ?: original.releaseDate,

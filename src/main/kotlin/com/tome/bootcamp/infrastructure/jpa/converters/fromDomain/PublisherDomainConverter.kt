@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service
 class PublisherDomainConverter : BaseConverter<Publisher, PublisherEntity> {
     override fun convert(original: Publisher): PublisherEntity =
         PublisherEntity(
+            id = original.id,
             name = original.name,
         )
 }
