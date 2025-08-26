@@ -7,8 +7,7 @@ import com.tome.bootcamp.application.services.delete.DeleteService
 import com.tome.bootcamp.application.services.dtos.CreateBookDto
 import com.tome.bootcamp.application.services.dtos.ReadBookDto
 import com.tome.bootcamp.application.services.dtos.UpdateBookDto
-import com.tome.bootcamp.application.services.read.DefaultReadService
-import com.tome.bootcamp.application.services.read.ReadService
+import com.tome.bootcamp.application.services.read.book.BookReadService
 import com.tome.bootcamp.application.services.update.DefaultUpdateService
 import com.tome.bootcamp.application.services.update.UpdateService
 import com.tome.bootcamp.domain.models.book.Book
@@ -32,7 +31,7 @@ class BookServiceConfig(
         DefaultCreateService(repository, createDtoConverter, modelConverter)
 
     @Bean("readBookService")
-    override fun readService(): ReadService<Long, ReadBookDto> = DefaultReadService(repository, modelConverter)
+    override fun readService(): BookReadService = BookReadService(repository, modelConverter)
 
     @Bean("updateBookService")
     override fun updateService(): UpdateService<Long, UpdateBookDto, ReadBookDto> =

@@ -1,12 +1,12 @@
 package com.tome.bootcamp.infrastructure.jpa.entities
 
+import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.EnumType
 import jakarta.persistence.Enumerated
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
-import jakarta.persistence.Lob
 import jakarta.persistence.ManyToMany
 import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
@@ -22,7 +22,7 @@ data class BookEntity(
     val releaseDate: LocalDate,
     val pagesAmount: Int,
     val coverUrl: String,
-    @Lob
+    @Column(columnDefinition = "text")
     val synopsis: String,
     @Enumerated(EnumType.STRING)
     val language: Language,

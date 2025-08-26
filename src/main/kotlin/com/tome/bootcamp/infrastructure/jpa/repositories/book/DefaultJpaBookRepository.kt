@@ -73,4 +73,14 @@ class DefaultJpaBookRepository(
         val repoTags: Collection<TagEntity> = tagRepository.findAllById(ids)
         return toMultipleTagDomainConverter.convert(repoTags)
     }
+
+    override fun findByAuthorOrIsbnOrTitle(query: String): Collection<Book> {
+        var entityResults: Set<BookEntity> =
+            bookRepository.findByTitleContainingIgnoreCase(query).toSet()
+        entityResults = entityResults + bookRepository.findByIsbnContainingIgnoreCase(query)
+        entityResults = entityResults +
+            bookRepository.findByAuthorNameContainingIgnoreCase(query)
+        entityResults = entityResults + bookRepository.findByAuthorSurnameContainingIgnoreCase(query)
+        return toMultipleBookDomainConverter.convert(entityResults)
+    }
 }

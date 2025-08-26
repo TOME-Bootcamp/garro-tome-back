@@ -1,10 +1,22 @@
 package com.tome.bootcamp.application.services.converter.fromModel
 
+import com.tome.bootcamp.application.services.converter.MultipleConverter
+import com.tome.bootcamp.application.services.dtos.ReadAuthorDto
 import com.tome.bootcamp.application.services.dtos.ReadBookDto
+import com.tome.bootcamp.application.services.dtos.ReadPublisherDto
+import com.tome.bootcamp.application.services.dtos.ReadTagDto
+import com.tome.bootcamp.domain.models.author.Author
 import com.tome.bootcamp.domain.models.book.Book
+import com.tome.bootcamp.domain.models.publisher.Publisher
+import com.tome.bootcamp.domain.models.tag.Tag
 import com.tome.bootcamp.domain.services.BaseConverter
 
-class BookModelConverter : BaseConverter<Book, ReadBookDto> {
+class BookModelConverter(
+    private val publisherConverter: BaseConverter<Publisher, ReadPublisherDto>,
+    private val authorConverter: BaseConverter<Author, ReadAuthorDto>,
+    private val tagConverter: BaseConverter<Tag, ReadTagDto>,
+    private val multipleTagConverter: MultipleConverter<Tag, ReadTagDto> = MultipleConverter(tagConverter),
+) : BaseConverter<Book, ReadBookDto> {
     override fun convert(original: Book): ReadBookDto =
         ReadBookDto(
             id = requireNotNull(original.id) { "Object id most not be null" },
@@ -15,8 +27,8 @@ class BookModelConverter : BaseConverter<Book, ReadBookDto> {
             coverUrl = original.coverUrl,
             synopsis = original.synopsis,
             language = original.language,
-            publisherId = original.publisherId,
-            authorId = original.authorId,
-            tagIds = original.tagIds,
+            publisher = publisherConverter.convert(original.publisher),
+            author = authorConverter.convert(original.author),
+            tags = multipleTagConverter.convert(original.tags),
         )
 }

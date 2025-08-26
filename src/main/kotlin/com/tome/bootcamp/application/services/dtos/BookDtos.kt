@@ -13,9 +13,9 @@ data class ReadBookDto(
     val coverUrl: String,
     val synopsis: String,
     val language: Language,
-    val authorId: Long,
-    val publisherId: Long,
-    val tagIds: Set<Long> = emptySet(),
+    val author: ReadAuthorDto,
+    val publisher: ReadPublisherDto,
+    val tags: Collection<ReadTagDto> = emptySet(),
 )
 
 // Input DTOs

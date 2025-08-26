@@ -10,4 +10,12 @@ interface SpringDataBookRepository : JpaRepository<BookEntity, Long> {
     fun findByPublisherId(publisherId: Long): Collection<BookEntity>
 
     fun findByTags(tags: Collection<TagEntity>): Collection<BookEntity>
+
+    fun findByTitleContainingIgnoreCase(titleContainingIgnoreCase: String): Collection<BookEntity>
+
+    fun findByAuthorNameContainingIgnoreCase(authorNameContainingIgnoreCase: String): Collection<BookEntity>
+
+    fun findByAuthorSurnameContainingIgnoreCase(authorSurname: String): Collection<BookEntity>
+
+    fun findByIsbnContainingIgnoreCase(isbnContainingIgnoreCase: String): Collection<BookEntity>
 }

@@ -2,9 +2,14 @@ package com.tome.bootcamp.application.services.converter.fromDto
 
 import com.tome.bootcamp.application.services.dtos.CreateBookDto
 import com.tome.bootcamp.domain.models.book.Book
+import com.tome.bootcamp.domain.models.repositories.AuthorRepository
+import com.tome.bootcamp.domain.models.repositories.PublisherRepository
 import com.tome.bootcamp.domain.services.BaseConverter
 
-class BookCreateDtoConverter : BaseConverter<CreateBookDto, Book> {
+class BookCreateDtoConverter(
+    private val authorRepository: AuthorRepository<Long>,
+    private val publisherRepository: PublisherRepository<Long>,
+) : BaseConverter<CreateBookDto, Book> {
     override fun convert(original: CreateBookDto): Book =
         Book(
             title = original.title,
@@ -14,7 +19,7 @@ class BookCreateDtoConverter : BaseConverter<CreateBookDto, Book> {
             coverUrl = original.coverUrl,
             synopsis = original.synopsis,
             language = original.language,
-            authorId = original.authorId,
-            publisherId = original.publisherId,
+            author = requireNotNull(authorRepository.findById(original.authorId)) { "Author not found." },
+            publisher = requireNotNull(publisherRepository.findById(original.publisherId)),
         )
 }

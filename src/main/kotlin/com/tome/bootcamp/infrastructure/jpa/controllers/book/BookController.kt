@@ -5,7 +5,7 @@ import com.tome.bootcamp.application.services.delete.DeleteService
 import com.tome.bootcamp.application.services.dtos.CreateBookDto
 import com.tome.bootcamp.application.services.dtos.ReadBookDto
 import com.tome.bootcamp.application.services.dtos.UpdateBookDto
-import com.tome.bootcamp.application.services.read.ReadService
+import com.tome.bootcamp.application.services.read.book.BookReadService
 import com.tome.bootcamp.application.services.update.UpdateService
 import com.tome.bootcamp.infrastructure.jpa.controllers.BaseController
 import org.springframework.web.bind.annotation.DeleteMapping
@@ -15,13 +15,14 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @RequestMapping("/books")
 class BookController(
     private val createBookService: CreateService<CreateBookDto, ReadBookDto>,
-    private val readBookService: ReadService<Long, ReadBookDto>,
+    private val readBookService: BookReadService,
     private val updateBookService: UpdateService<Long, UpdateBookDto, ReadBookDto>,
     private val deleteBookService: DeleteService<Long>,
 ) : BaseController<CreateBookDto, ReadBookDto> {
@@ -36,6 +37,17 @@ class BookController(
             readBookService.readById(id) ?: throw NoSuchElementException("Not found book with id=$id")
         return data
     }
+
+    @GetMapping(params = ["search"])
+    fun searchByNameIsbnOrAuthor(
+        @RequestParam search: String?,
+    ): Collection<ReadBookDto> =
+        if (search.isNullOrBlank()) {
+            getAll()
+        } else {
+            println(search)
+            readBookService.searchByTitleIsbnAuthor(search)
+        }
 
     @PostMapping
     override fun save(

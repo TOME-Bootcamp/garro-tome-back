@@ -11,4 +11,6 @@ interface BookRepository<IdType> : Repository<IdType, Book> {
     fun findPublisher(id: IdType): Publisher?
 
     fun findTags(ids: Collection<IdType>): Collection<Tag>
+
+    fun findByAuthorOrIsbnOrTitle(query: String): Collection<Book>
 }
